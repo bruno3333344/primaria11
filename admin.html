@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Admin - E.E.P N°114</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="admin-container">
+    <h2>Panel de Administración - E.E.P N°114 Colonia Elisa</h2>
+
+    <h3>Publicar noticia</h3>
+    <input type="text" id="tituloNoticia" placeholder="Título">
+    <textarea id="contenidoNoticia" placeholder="Contenido"></textarea>
+    <button id="publicarBtn">Publicar</button>
+
+    <h3>Usuarios pendientes de aprobación</h3>
+    <ul id="listaUsuarios"></ul>
+
+    <button id="cerrarSesionBtn">Cerrar sesión</button>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="firebase.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

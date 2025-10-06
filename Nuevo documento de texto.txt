@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "usuarios": {
+      ".read": "auth != null",  // todos los usuarios logueados pueden leer (solo temporal)
+      ".write": "auth != null"  // todos los usuarios logueados pueden escribir (solo temporal)
+    },
+    "noticias": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'agustinavictoriamendoza95@gmail.com'"
+    }
+  }
+}

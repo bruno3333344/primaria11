@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Noticias E.E.P N°114</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#fff; color:#000; padding:20px; }
+    h2 { text-align:center; }
+    .noticia { border:1px solid #000; padding:10px; margin:10px 0; border-radius:5px; }
+    #cerrarSesionBtn { margin-top:20px; padding:8px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h2>Noticias E.E.P N°114 Colonia Elisa</h2>
+  <div id="listaNoticias"></div>
+  <button id="cerrarSesionBtn">Cerrar sesión</button>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <script src="firebase.js"></script>
+  <script>
+    // 🔹 Verificar sesión del usuario
+    auth.onAuthStateChanged(user => {
+      if(!user){
+        window.location = "index.html";
+      } else {
+        // Mostrar noticias
+        mostrarNoticias();
+      }
+    });
+
+    // 🔹 Función para mostrar noticias
+    function mostrarNoticias(){
+      const lista = document.getElementById("listaNoticias");
+      database.ref("noticias").on("value", snapshot => {
+        lista.innerHTML = ""; // limpiar
+        snapshot.forEach(child => {
+          const n = child.val();
+          const div = document.createElement("div");
+          div.classList.add("noticia");
+          div.innerHTML = `<h3>${n.titulo}</h3><p>${n.contenido}</p><small>${n.fecha}</small>`;
+          lista.appendChild(div);
+        });
+      });
+    }
+
+    // 🔹 Cerrar sesión
+    document.getElementById("cerrarSesionBtn").addEventListener("click", () => {
+      auth.signOut().then(()=> window.location = "index.html");
+    });
+  </script>
+</body>
+</html>
